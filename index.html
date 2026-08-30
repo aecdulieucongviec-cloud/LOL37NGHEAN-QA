@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CỔNG THÔNG TIN ĐẢM BẢO CHẤT LƯỢNG - LOL 37 NGHỆ AN</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0284c7',
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                            accent: '#0369a1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .active-tab {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 600;
+        }
+        .active-sub-tab {
+            background-color: #0284c7;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- TOP HEADER / BANNER -->
+    <header class="bg-slate-900 text-white border-b-4 border-sky-600 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-sky-600 p-3 rounded-lg text-white">
+                    <i class="fa-solid fa-shield-halved text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white uppercase">📌 CÔNG TY TNHH ĐIỆN TỬ LOL 37 NGHỆ AN</h1>
+                    <p class="text-xs md:text-sm text-sky-400 font-medium">🛡️ CỔNG THÔNG TIN ĐẢM BẢO CHẤT LƯỢNG (QA/QC PORTAL)</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 text-xs text-slate-300">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-clock text-sky-400"></i>
+                    <span id="current-time">--:--:--</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-users text-sky-400"></i>
+                    <span>Tổng truy cập: <strong id="top-total-visits" class="text-white">0</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION MENU -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-14">
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-1 h-full">
+                    <button onclick="switchTab('trang-chu')" id="nav-trang-chu" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition active-tab">
+                        🏠 Trang chủ
+                    </button>
+                    <button onclick="switchTab('thong-tin')" id="nav-thong-tin" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition">
+                        ℹ️ Thông tin
+                    </button>
+                    <button onclick="switchTab('bao-cao')" id="nav-bao-cao" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition">
+                        📊 Báo cáo chất lượng
+                    </button>
+                    <button onclick="switchTab('tai-lieu')" id="nav-tai-lieu" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition">
+                        📚 Kiến thức – Tài liệu
+                    </button>
+                    <button onclick="switchTab('tuyen-dung')" id="nav-tuyen-dung" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition">
+                        💼 Tuyển dụng
+                    </button>
+                    <button onclick="switchTab('lien-he')" id="nav-lien-he" class="nav-btn px-4 h-full inline-flex items-center text-sm font-medium text-slate-600 hover:text-sky-600 transition">
+                        📞 Liên hệ
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex md:hidden items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('trang-chu'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">🏠 Trang chủ</button>
+            <button onclick="switchTab('thong-tin'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">ℹ️ Thông tin</button>
+            <button onclick="switchTab('bao-cao'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">📊 Báo cáo chất lượng</button>
+            <button onclick="switchTab('tai-lieu'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">📚 Kiến thức – Tài liệu</button>
+            <button onclick="switchTab('tuyen-dung'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">💼 Tuyển dụng</button>
+            <button onclick="switchTab('lien-he'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">📞 Liên hệ</button>
+        </div>
+    </nav>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 hidden">
+        <div id="toast-message" class="bg-slate-800 text-white px-4 py-3 rounded-lg shadow-xl flex items-center space-x-3 border-l-4 border-sky-500">
+            <i class="fa-solid fa-circle-check text-sky-400"></i>
+            <span id="toast-text">Thông báo hệ thống</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. TAB TRANG CHỦ -->
+        <section id="tab-trang-chu" class="space-y-6">
+            <!-- HERO BANNER -->
+            <div class="relative bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white rounded-2xl p-8 shadow-lg overflow-hidden border border-sky-900">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="bg-sky-600/30 text-sky-300 border border-sky-500/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3">⚡ Chất lượng tạo niềm tin</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold mb-3 leading-tight">Hệ Thống Quản Lý & Đảm Bảo Chất Lượng Linh Kiện Điện Tử</h2>
+                    <p class="text-slate-300 text-sm md:text-base mb-6">Theo dõi, kiểm soát và cải tiến quy trình kiểm soát chất lượng linh kiện (QA/QC) liên tục tại Công ty TNHH Điện tử LOL 37 Nghệ An.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('bao-cao')" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line"></i> Xem Báo Cáo Chất Lượng
+                        </button>
+                        <button onclick="switchTab('tai-lieu')" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 px-5 py-2.5 rounded-lg font-medium text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Tra Cứu Quy Trình
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OVERVIEW STATS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-sky-50 text-sky-600 rounded-lg">
+                        <i class="fa-solid fa-file-lines text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Tổng số báo cáo</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stat-total-reports">0</p>
+                        <span class="text-xs text-slate-400">⚡ Mẫu thử nghiệm</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
+                        <i class="fa-solid fa-folder-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Số tài liệu QA</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stat-total-docs">0</p>
+                        <span class="text-xs text-slate-400">⚡ Tiêu chuẩn & SOP</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <i class="fa-solid fa-eye text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Lượt truy cập</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stat-total-visits">0</p>
+                        <span class="text-xs text-slate-400">⚡ Lưu bộ nhớ máy</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-lg">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Cảnh báo mở</p>
+                        <p class="text-2xl font-bold text-amber-600" id="stat-open-issues">0</p>
+                        <span class="text-xs text-slate-400">⚡ Đang xử lý</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD GRID CONTENT -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Latest Reports (2 Cols) -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-square-poll-vertical text-sky-600"></i> Báo Cáo Mới Cập Nhật
+                        </h3>
+                        <button onclick="switchTab('bao-cao')" class="text-xs text-sky-600 font-semibold hover:underline">Xem tất cả &rarr;</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-600">
+                            <thead class="text-xs text-slate-500 uppercase bg-slate-50 border-b">
+                                <tr>
+                                    <th class="px-3 py-2">Ngày</th>
+                                    <th class="px-3 py-2">Tiêu đề</th>
+                                    <th class="px-3 py-2">Tỷ lệ lỗi</th>
+                                    <th class="px-3 py-2">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="home-recent-reports-table">
+                                <!-- Render dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Side Widget: Notifications & Quick Access -->
+                <div class="space-y-6">
+                    <!-- Important Notifications -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 text-lg mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-bell text-amber-500"></i> Thông Báo Quan Trọng
+                        </h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded text-amber-900">
+                                <p class="font-semibold">📌 Cập nhật quy trình kiểm tra IQC [Mẫu demo]</p>
+                                <p class="mt-1 text-slate-600">Áp dụng tiêu chuẩn AQL mới cho dòng linh kiện bảng mạch điện tử từ tháng 09/2026.</p>
+                            </div>
+                            <div class="p-3 bg-sky-50 border-l-4 border-sky-500 rounded text-sky-900">
+                                <p class="font-semibold">📌 Đào tạo định kỳ 5S & Kaizen [Mẫu demo]</p>
+                                <p class="mt-1 text-slate-600">Khóa đào tạo chất lượng nội bộ tổ chức vào thứ 7 hàng tuần.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 text-lg mb-3">🚀 Truy Cập Nhanh</h3>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                            <button onclick="switchTab('bao-cao')" class="p-3 bg-slate-50 hover:bg-sky-50 hover:text-sky-600 text-slate-700 rounded-lg border text-center transition">
+                                <i class="fa-solid fa-chart-pie text-lg block mb-1"></i> Báo cáo QA
+                            </button>
+                            <button onclick="switchTab('tai-lieu')" class="p-3 bg-slate-50 hover:bg-sky-50 hover:text-sky-600 text-slate-700 rounded-lg border text-center transition">
+                                <i class="fa-solid fa-file-pdf text-lg block mb-1"></i> Biểu mẫu SOP
+                            </button>
+                            <button onclick="switchTab('tuyen-dung')" class="p-3 bg-slate-50 hover:bg-sky-50 hover:text-sky-600 text-slate-700 rounded-lg border text-center transition">
+                                <i class="fa-solid fa-user-plus text-lg block mb-1"></i> Tuyển dụng
+                            </button>
+                            <button onclick="switchTab('lien-he')" class="p-3 bg-slate-50 hover:bg-sky-50 hover:text-sky-600 text-slate-700 rounded-lg border text-center transition">
+                                <i class="fa-solid fa-headset text-lg block mb-1"></i> Liên hệ Zalo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TAB THÔNG TIN -->
+        <section id="tab-thong-tin" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2 border-b pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-building text-sky-600"></i> Giới Thiệu Công Ty & Phòng Đảm Bảo Chất Lượng
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-sky-700 text-lg mb-2">🏭 Về Công Ty TNHH Điện Tử LOL 37 Nghệ An</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Công ty TNHH Điện tử LOL 37 Nghệ An chuyên sản xuất, lắp ráp và cung ứng các linh kiện điện tử chất lượng cao. Với định hướng phát triển bền vững, công ty luôn cam kết tuân thủ nghiêm ngặt các quy chuẩn sản xuất và kiểm soát chất lượng hiện đại.
+                            </p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-sky-700 text-lg mb-2">🛡️ Bộ Phận Đảm Bảo Chất Lượng (QA)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Bộ phận QA chịu trách nhiệm thiết lập, duy trì và cải tiến hệ thống quản lý chất lượng trong toàn bộ quy trình từ nguyên vật liệu đầu vào (IQC), quá trình sản xuất (PQC) đến sản phẩm đầu ra (OQC) và phản hồi khách hàng (CS).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-sky-700 text-lg mb-2">🎯 Chức Năng & Nhiệm Vụ Chi Tiết</h3>
+                            <ul class="list-disc list-inside text-sm text-slate-600 space-y-2">
+                                <li>Kiểm soát chất lượng vật tư đầu vào và sản phẩm đầu ra.</li>
+                                <li>Lập báo cáo theo dõi tỷ lệ lỗi, phân tích nguyên nhân và thực hiện hành động khắc phục (8D / 5-Why).</li>
+                                <li>Xây dựng và cập nhật các tiêu chuẩn thao tác chuẩn (SOP), quy trình kiểm tra chất lượng.</li>
+                                <li>Tổ chức đánh giá nội bộ và đào tạo nhận thức chất lượng cho nhân viên.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-sky-900 text-white rounded-lg shadow-md">
+                            <h3 class="font-bold text-sky-300 text-lg mb-2">📜 Chính Sách Chất Lượng</h3>
+                            <p class="text-sm italic text-slate-200">
+                                "Không nhận linh kiện lỗi - Không sản xuất hàng lỗi - Không giao sản phẩm lỗi cho khách hàng."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TAB BÁO CÁO CHẤT LƯỢNG (QUAN TRỌNG NHẤT) -->
+        <section id="tab-bao-cao" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-column text-sky-600"></i> Báo Cáo & Theo Dõi Chất Lượng
+                        </h2>
+                        <span class="text-xs bg-amber-100 text-amber-800 font-medium px-2 py-0.5 rounded border border-amber-300">⚠️ Dữ liệu dưới đây là Dữ liệu mẫu phục vụ minh họa giao diện</span>
+                    </div>
+                </div>
+
+                <!-- SUB TABS PERIOD -->
+                <div class="flex flex-wrap border-b border-slate-200 mb-6 gap-2">
+                    <button onclick="filterReportPeriod('all')" id="subtab-all" class="subtab-btn px-4 py-2 rounded-t-lg text-sm font-medium active-sub-tab">Tất cả</button>
+                    <button onclick="filterReportPeriod('Hàng ngày')" id="subtab-HangNgay" class="subtab-btn px-4 py-2 rounded-t-lg text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">Hàng ngày</button>
+                    <button onclick="filterReportPeriod('Hàng tuần')" id="subtab-HangTuan" class="subtab-btn px-4 py-2 rounded-t-lg text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">Hàng tuần</button>
+                    <button onclick="filterReportPeriod('Hàng tháng')" id="subtab-HangThang" class="subtab-btn px-4 py-2 rounded-t-lg text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">Hàng tháng</button>
+                    <button onclick="filterReportPeriod('Hàng năm')" id="subtab-HangNam" class="subtab-btn px-4 py-2 rounded-t-lg text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">Hàng năm</button>
+                </div>
+
+                <!-- CHART DASHBOARD -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-700 mb-3 text-center">📈 Xu Hướng Tỷ Lệ Lỗi (%) [Dữ liệu mẫu]</h4>
+                        <div class="relative h-64">
+                            <canvas id="defectRateChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-700 mb-3 text-center">🧩 Phân Loại Lỗi Phổ Biến [Dữ liệu mẫu]</h4>
+                        <div class="relative h-64">
+                            <canvas id="defectTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTER AND SEARCH BAR -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">🔍 Tìm kiếm báo cáo:</label>
+                        <input type="text" id="report-search" oninput="renderReportsTable()" placeholder="Nhập tiêu đề hoặc người phụ trách..." class="w-full px-3 py-1.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">📌 Trạng thái:</label>
+                        <select id="report-status-filter" onchange="renderReportsTable()" class="w-full px-3 py-1.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="Hoàn thành">Hoàn thành</option>
+                            <option value="Đang xử lý">Đang xử lý</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">↕️ Sắp xếp:</label>
+                        <select id="report-sort" onchange="renderReportsTable()" class="w-full px-3 py-1.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="newest">Mới nhất trước</option>
+                            <option value="oldest">Cũ nhất trước</option>
+                            <option value="defect-high">Tỷ lệ lỗi cao nhất</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DATA TABLE -->
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b">
+                            <tr>
+                                <th class="px-4 py-3">Loại</th>
+                                <th class="px-4 py-3">Ngày</th>
+                                <th class="px-4 py-3">Tiêu đề báo cáo</th>
+                                <th class="px-4 py-3 text-right">Tổng kiểm</th>
+                                <th class="px-4 py-3 text-right">Số lỗi</th>
+                                <th class="px-4 py-3 text-right">Tỷ lệ lỗi</th>
+                                <th class="px-4 py-3">Phụ trách</th>
+                                <th class="px-4 py-3 text-center">Trạng thái</th>
+                                <th class="px-4 py-3 text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body" class="divide-y divide-slate-200 bg-white">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT DETAIL MODAL -->
+        <div id="report-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto border border-slate-200">
+                <div class="flex justify-between items-center border-b pb-3 mb-4">
+                    <h3 class="text-lg font-bold text-slate-800" id="modal-title">Chi Tiết Báo Cáo</h3>
+                    <button onclick="closeReportModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                </div>
+                <div id="modal-content" class="space-y-4 text-sm text-slate-700">
+                    <!-- Content populated by JS -->
+                </div>
+                <div class="mt-6 border-t pt-4 flex justify-end space-x-3">
+                    <button onclick="downloadReportSimulated()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-download"></i> Tải báo cáo mẫu (PDF)
+                    </button>
+                    <button onclick="closeReportModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-xs font-semibold">Đóng</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. TAB KIẾN THỨC - TÀI LIỆU -->
+        <section id="tab-tai-lieu" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-book text-sky-600"></i> Thư Viện Kiến Thức & Tài Liệu QA
+                        </h2>
+                        <span class="text-xs bg-amber-100 text-amber-800 font-medium px-2 py-0.5 rounded border border-amber-300">⚠️ Dữ liệu dưới đây là Dữ liệu mẫu</span>
+                    </div>
+                </div>
+
+                <!-- FILTER & SEARCH -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">🔎 Tìm tên tài liệu:</label>
+                        <input type="text" id="doc-search" oninput="renderDocsList()" placeholder="Nhập từ khóa tìm kiếm tài liệu..." class="w-full px-3 py-2 text-sm border rounded-md focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">📁 Danh mục tài liệu:</label>
+                        <select id="doc-category-filter" onchange="renderDocsList()" class="w-full px-3 py-2 text-sm border rounded-md focus:ring-2 focus:ring-sky-500">
+                            <option value="all">Tất cả danh mục</option>
+                            <option value="Quy trình chất lượng">Quy trình chất lượng</option>
+                            <option value="Tiêu chuẩn">Tiêu chuẩn</option>
+                            <option value="Hướng dẫn công việc">Hướng dẫn công việc</option>
+                            <option value="Biểu mẫu">Biểu mẫu</option>
+                            <option value="Tài liệu đào tạo">Tài liệu đào tạo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DOCUMENTS LIST -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="docs-container">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TAB TUYỂN DỤNG -->
+        <section id="tab-tuyen-dung" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="mb-6 border-b pb-4">
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus text-sky-600"></i> Cơ Hội Nghề Nghiệp Phòng QA/QC
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Gia nhập đội ngũ Đảm bảo chất lượng tại Công ty TNHH Điện tử LOL 37 Nghệ An.</p>
+                    <span class="inline-block mt-2 text-xs bg-amber-100 text-amber-800 font-medium px-2 py-0.5 rounded border border-amber-300">⚠️ Dữ liệu mẫu tuyển dụng minh họa</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="jobs-container">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TAB LIÊN HỆ -->
+        <section id="tab-lien-he" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-address-book text-sky-600"></i> Thông Tin Liên Hệ
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Contact Details -->
+                    <div class="space-y-5">
+                        <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                            <h3 class="font-bold text-lg text-slate-800">CÔNG TY TNHH ĐIỆN TỬ LOL 37 NGHỆ AN</h3>
+                            
+                            <div class="flex items-start space-x-3 text-slate-600 text-sm">
+                                <i class="fa-solid fa-location-dot text-sky-600 text-lg mt-1"></i>
+                                <div>
+                                    <strong class="block text-slate-800">Địa chỉ:</strong>
+                                    <span>Đường Hai Bà Trưng, phường Đông Hòa, TP Hồ Chí Minh</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3 text-slate-600 text-sm">
+                                <i class="fa-solid fa-comment-dots text-emerald-600 text-lg"></i>
+                                <div>
+                                    <strong class="block text-slate-800">Hotline / Zalo:</strong>
+                                    <span>0923188479</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Zalo Action Button -->
+                        <a href="https://zalo.me/0923188479" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-lg"></i> LIÊN HỆ QUA ZALO (0923188479)
+                        </a>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="bg-slate-100 rounded-xl border border-slate-200 p-6 flex flex-col items-center justify-center text-center min-h-[250px]">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-slate-400 mb-3"></i>
+                        <h4 class="font-bold text-slate-700 mb-1">BẢN ĐỒ VỊ TRÍ CÔNG TY</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mb-3">Vùng hiển thị vị trí bản đồ (Placeholder). Thông tin bản đồ chi tiết sẽ được cập nhật khi có tọa độ chính xác.</p>
+                        <span class="text-xs bg-slate-200 text-slate-700 px-3 py-1 rounded-full border border-slate-300">📍 Đường Hai Bà Trưng, P. Đông Hòa, TP.HCM</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. THỐNG KÊ NGƯỜI TRUY CẬP (BOTTOM SECTION) -->
+        <section class="mt-10 bg-slate-900 text-white rounded-xl p-6 border border-slate-800 shadow-md">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 mb-4 gap-2">
+                <div>
+                    <h3 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-sky-400"></i> THỐNG KÊ LƯỢT TRUY CẬP CỔNG THÔNG TIN
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">⚠️ Lưu ý: Số liệu thống kê lưu cục bộ trên trình duyệt (Local Storage) do hệ thống đang chạy chế độ không kết nối Server Backend.</p>
+                </div>
+                <button onclick="resetVisitStats()" class="text-xs text-slate-400 hover:text-amber-400 underline">Thử lại thống kê</button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                    <span class="text-xs text-slate-400 block mb-1">Hôm nay</span>
+                    <strong class="text-xl font-extrabold text-sky-400" id="visit-today">0</strong>
+                </div>
+                <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                    <span class="text-xs text-slate-400 block mb-1">Trong tuần</span>
+                    <strong class="text-xl font-extrabold text-sky-400" id="visit-week">0</strong>
+                </div>
+                <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                    <span class="text-xs text-slate-400 block mb-1">Trong tháng</span>
+                    <strong class="text-xl font-extrabold text-sky-400" id="visit-month">0</strong>
+                </div>
+                <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                    <span class="text-xs text-slate-400 block mb-1">Tổng cộng</span>
+                    <strong class="text-xl font-extrabold text-emerald-400" id="visit-total">0</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-semibold text-slate-300">CỔNG THÔNG TIN ĐẢM BẢO CHẤT LƯỢNG – CÔNG TY TNHH ĐIỆN TỬ LOL 37 NGHỆ AN</p>
+            <p>Địa chỉ: Đường Hai Bà Trưng, phường Đông Hòa, TP Hồ Chí Minh | Zalo Hotline: 0923188479</p>
+            <p class="text-slate-500 pt-2 border-t border-slate-900">© 2026 LOL 37 Nghệ An QA/QC System. Mọi số liệu báo cáo và quy trình mang tính chất minh họa Dữ liệu mẫu.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & ARCHITECTURE -->
+    <script>
+        /* ==========================================================================
+           1. DATA ARCHITECTURE (MÔ HÌNH DỮ LIỆU MẪU - DỄ DÀNG THAY THẾ)
+           ========================================================================== */
+
+        // [DỮ LIỆU MẪU] Danh sách báo cáo chất lượng
+        const sampleReports = [
+            {
+                id: "REP-2026-001",
+                period: "Hàng ngày",
+                date: "2026-08-30",
+                title: "Báo cáo kiểm tra chất lượng linh kiện IQC ca sáng",
+                summary: "Kiểm tra lô hàng linh kiện điện trở và chip IC nhập kho ngày 30/08/2026.",
+                inspectedQty: 5000,
+                defectQty: 12,
+                defectRate: 0.24,
+                issues: "12 chip IC bị vỡ chân linh kiện do quá trình vận chuyển.",
+                cause: "Đóng gói va đập từ nhà cung cấp.",
+                correctiveAction: "Yêu cầu NCC đóng gói lại bằng mút xốp cách nhiệt tiêu chuẩn.",
+                assignee: "Nguyễn Văn A (QC Lead)",
+                status: "Hoàn thành"
+            },
+            {
+                id: "REP-2026-002",
+                period: "Hàng ngày",
+                date: "2026-08-29",
+                title: "Báo cáo kiểm soát công đoạn hàn dây chuyền PQC SMT 02",
+                summary: "Kiểm tra mối hàn bo mạch điện tử chuyền SMT 02.",
+                inspectedQty: 8000,
+                defectQty: 64,
+                defectRate: 0.80,
+                issues: "Lỗi dính chân hàn (solder bridge) trên mạch tích hợp.",
+                cause: "Nhiệt độ lò hàn sóng bị lệch 5 độ C so với thông số chuẩn.",
+                correctiveAction: "Hiệu chuẩn lại nhiệt độ lò hàn và vệ sinh đầu phun kem hàn.",
+                assignee: "Trần Thị B (PQC Officer)",
+                status: "Đang xử lý"
+            },
+            {
+                id: "REP-2026-003",
+                period: "Hàng tuần",
+                date: "2026-08-28",
+                title: "Báo cáo tổng hợp chất lượng Tuần 34 - Khối Sản xuất",
+                summary: "Đánh giá tỷ lệ lỗi chung toàn nhà máy trong tuần 34.",
+                inspectedQty: 45000,
+                defectQty: 225,
+                defectRate: 0.50,
+                issues: "Lỗi ngoại quan xước bề mặt vỏ nhựa linh kiện.",
+                cause: "Thao tác công nhân công đoạn đóng gói chưa chuẩn 5S.",
+                correctiveAction: "Đào tạo lại thao tác chuẩn SOP-PKG-01 cho 15 công nhân.",
+                assignee: "Lê Văn C (QA Manager)",
+                status: "Hoàn thành"
+            },
+            {
+                id: "REP-2026-004",
+                period: "Hàng tháng",
+                date: "2026-08-01",
+                title: "Báo cáo chỉ số KPI Chất lượng Tháng 07/2026",
+                summary: "Tổng kết các mục tiêu chất lượng đạt/không đạt trong tháng 7.",
+                inspectedQty: 180000,
+                defectQty: 720,
+                defectRate: 0.40,
+                issues: "Tỷ lệ trả hàng từ khách hàng (PPM CS) tăng nhẹ 0.01%.",
+                cause: "Lỗi đóng sai nhãn mác bao bì lô hàng xuất khẩu.",
+                correctiveAction: "Cài đặt máy quét mã QR tự động kiểm tra nhãn trước khi xuất kho.",
+                assignee: "Lê Văn C (QA Manager)",
+                status: "Hoàn thành"
+            },
+            {
+                id: "REP-2026-005",
+                period: "Hàng năm",
+                date: "2026-01-10",
+                title: "Báo cáo đánh giá chất lượng tổng thể Năm 2025",
+                summary: "Đánh giá mục tiêu chất lượng và cải tiến quy trình năm 2025.",
+                inspectedQty: 2100000,
+                defectQty: 9450,
+                defectRate: 0.45,
+                issues: "Một số quy trình ISO chưa đồng bộ ở bộ phận kho.",
+                cause: "Thay đổi nhân sự chưa kịp cập nhật đào tạo.",
+                correctiveAction: "Hoàn thiện lại tài liệu hướng dẫn công việc và đánh giá nội bộ định kỳ.",
+                assignee: "Phạm Văn D (Director)",
+                status: "Hoàn thành"
+            }
+        ];
+
+        // [DỮ LIỆU MẪU] Danh sách tài liệu kiến thức QA
+        const sampleDocs = [
+            {
+                id: "DOC-001",
+                title: "SOP-IQC-01: Quy trình kiểm tra vật tư linh kiện đầu vào",
+                category: "Quy trình chất lượng",
+                description: "Quy định các bước lấy mẫu, kiểm tra thông số kỹ thuật linh kiện điện tử.",
+                updatedDate: "2026-08-15",
+                version: "V2.3",
+                author: "Bộ phận QA"
+            },
+            {
+                id: "DOC-002",
+                title: "STD-SMT-2026: Tiêu chuẩn mối hàn IPC-A-610G",
+                category: "Tiêu chuẩn",
+                description: "Tiêu chuẩn quốc tế chấp nhận cho lắp ráp bo mạch điện tử.",
+                updatedDate: "2026-07-20",
+                version: "V1.0",
+                author: "Ban Tiêu chuẩn"
+            },
+            {
+                id: "DOC-003",
+                title: "WI-OQC-05: Hướng dẫn đóng gói và dán nhãn xuất hàng",
+                category: "Hướng dẫn công việc",
+                description: "Chi tiết các bước kiểm tra ngoại quan và dán nhãn barcode xuất kho.",
+                updatedDate: "2026-08-10",
+                version: "V3.1",
+                author: "Nguyễn Văn A"
+            },
+            {
+                id: "DOC-004",
+                title: "FORM-8D-2026: Biểu mẫu báo cáo xử lý sự cố chất lượng 8D",
+                category: "Biểu mẫu",
+                description: "Mẫu báo cáo khắc phục phòng ngừa sự cố chất lượng dành cho QA/PQC.",
+                updatedDate: "2026-05-01",
+                version: "V1.2",
+                author: "Bộ phận QA"
+            },
+            {
+                id: "DOC-005",
+                title: "TRAIN-5S-QA: Tài liệu đào tạo nhận thức 5S và Kaizen",
+                category: "Tài liệu đào tạo",
+                description: "Bài giảng đào tạo thực hành 5S tại dây chuyền sản xuất linh kiện.",
+                updatedDate: "2026-06-12",
+                version: "V2.0",
+                author: "Trần Thị B"
+            }
+        ];
+
+        // [DỮ LIỆU MẪU] Danh sách tin tuyển dụng
+        const sampleJobs = [
+            {
+                title: "Kỹ Sư Đảm Bảo Chất Lượng (QA Engineer)",
+                department: "Phòng Đảm Bảo Chất Lượng",
+                location: "TP Hồ Chí Minh",
+                type: "Toàn thời gian",
+                deadline: "30/09/2026",
+                description: "Chịu trách nhiệm kiểm soát quy trình sản xuất, phân tích lỗi phát sinh và làm việc với khách hàng về khiếu nại chất lượng.",
+                requirements: "Tốt nghiệp Đại học chuyên ngành Điện - Điện tử/Quản lý công nghiệp. Có từ 2 năm kinh nghiệm ở vị trí tương đương.",
+                benefits: "Lương thưởng cạnh tranh, bảo hiểm đầy đủ, du lịch hàng năm, phụ cấp cơm trưa."
+            },
+            {
+                title: "Nhân Viên Kiểm Hàng Đầu Vào (IQC Inspector)",
+                department: "Bộ phận QC",
+                location: "TP Hồ Chí Minh",
+                type: "Toàn thời gian",
+                deadline: "25/09/2026",
+                description: "Thực hiện kiểm tra số lượng và chất lượng linh kiện điện tử đầu vào theo bảng chỉ dẫn lấy mẫu AQL.",
+                requirements: "Tốt nghiệp Trung cấp/Cao đẳng chuyên ngành kỹ thuật. Đọc hiểu bản vẽ kỹ thuật cơ bản, nhanh nhẹn, cẩn thận.",
+                benefits: "Thưởng năng suất hàng tháng, cơ hội thăng tiến lên PQC/QA Lead."
+            }
+        ];
+
+        /* ==========================================================================
+           2. STATE & INITIALIZATION (KHỞI TẠO HỆ THỐNG)
+           ========================================================================== */
+
+        let currentReportPeriod = "all";
+        let defectChartInstance = null;
+        let defectTypeChartInstance = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initClock();
+            handleVisitStats();
+            renderHomePage();
+            renderReportsTable();
+            renderDocsList();
+            renderJobsList();
+            initCharts();
+        });
+
+        /* ==========================================================================
+           3. NAVIGATION & UI HELPER FUNCTIONS
+           ========================================================================== */
+
+        function switchTab(tabId) {
+            // Hide all tab sections
+            const sections = document.querySelectorAll("main > section");
+            sections.forEach(sec => sec.classList.add("hidden"));
+
+            // Show selected tab section
+            const activeSec = document.getElementById(`tab-${tabId}`);
+            if (activeSec) activeSec.classList.remove("hidden");
+
+            // Update Desktop Nav UI
+            const navBtns = document.querySelectorAll(".nav-btn");
+            navBtns.forEach(btn => btn.classList.remove("active-tab"));
+            
+            const currentNav = document.getElementById(`nav-${tabId}`);
+            if (currentNav) currentNav.classList.add("active-tab");
+
+            // Scroll to top smooth
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById("toast-container");
+            const text = document.getElementById("toast-text");
+            text.innerText = msg;
+            container.classList.remove("hidden");
+            setTimeout(() => {
+                container.classList.add("hidden");
+            }, 3000);
+        }
+
+        function initClock() {
+            function update() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('vi-VN');
+                document.getElementById("current-time").innerText = timeStr;
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        /* ==========================================================================
+           4. LOCAL VISITOR COUNTER LOGIC
+           ========================================================================== */
+
+        function handleVisitStats() {
+            const todayKey = new Date().toISOString().split('T')[0];
+            let stats = JSON.parse(localStorage.getItem("lol37_visit_stats")) || {
+                total: 1240,
+                today: 35,
+                week: 210,
+                month: 850,
+                lastDate: todayKey
+            };
+
+            if (stats.lastDate !== todayKey) {
+                stats.today = 1;
+                stats.lastDate = todayKey;
+            } else {
+                stats.today += 1;
+            }
+            stats.week += 1;
+            stats.month += 1;
+            stats.total += 1;
+
+            localStorage.setItem("lol37_visit_stats", JSON.stringify(stats));
+
+            document.getElementById("visit-today").innerText = stats.today.toLocaleString();
+            document.getElementById("visit-week").innerText = stats.week.toLocaleString();
+            document.getElementById("visit-month").innerText = stats.month.toLocaleString();
+            document.getElementById("visit-total").innerText = stats.total.toLocaleString();
+            
+            document.getElementById("top-total-visits").innerText = stats.total.toLocaleString();
+            document.getElementById("stat-total-visits").innerText = stats.total.toLocaleString();
+        }
+
+        function resetVisitStats() {
+            localStorage.removeItem("lol37_visit_stats");
+            handleVisitStats();
+            showToast("Đã đặt lại thống kê truy cập cục bộ!");
+        }
+
+        /* ==========================================================================
+           5. RENDER FUNCTIONS
+           ========================================================================== */
+
+        function renderHomePage() {
+            // Update Top Overview Stats
+            document.getElementById("stat-total-reports").innerText = sampleReports.length;
+            document.getElementById("stat-total-docs").innerText = sampleDocs.length;
+            
+            const openIssues = sampleReports.filter(r => r.status === "Đang xử lý").length;
+            document.getElementById("stat-open-issues").innerText = openIssues;
+
+            // Render Recent Reports Table on Homepage
+            const tbody = document.getElementById("home-recent-reports-table");
+            tbody.innerHTML = "";
+
+            sampleReports.slice(0, 3).forEach(r => {
+                const tr = document.createElement("tr");
+                tr.className = "border-b hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="px-3 py-2 text-xs">${r.date}</td>
+                    <td class="px-3 py-2 font-medium text-slate-800">${r.title}</td>
+                    <td class="px-3 py-2 font-bold ${r.defectRate > 0.5 ? 'text-red-600' : 'text-emerald-600'}">${r.defectRate}%</td>
+                    <td class="px-3 py-2">
+                        <span class="px-2 py-0.5 text-[10px] rounded font-semibold ${r.status === 'Hoàn thành' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${r.status}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterReportPeriod(period) {
+            currentReportPeriod = period;
+            
+            // Subtab styling update
+            const subtabs = document.querySelectorAll(".subtab-btn");
+            subtabs.forEach(btn => {
+                btn.classList.remove("active-sub-tab");
+                btn.classList.add("bg-slate-100", "text-slate-600");
+            });
+
+            const activeBtn = document.getElementById(`subtab-${period === 'all' ? 'all' : period.replace('Hàng ', 'Hang')}`);
+            if (activeBtn) {
+                activeBtn.classList.add("active-sub-tab");
+                activeBtn.classList.remove("bg-slate-100", "text-slate-600");
+            }
+
+            renderReportsTable();
+        }
+
+        function renderReportsTable() {
+            const searchTerm = document.getElementById("report-search").value.toLowerCase();
+            const statusFilter = document.getElementById("report-status-filter").value;
+            const sortVal = document.getElementById("report-sort").value;
+
+            let filtered = sampleReports.filter(r => {
+                const matchesPeriod = (currentReportPeriod === "all" || r.period === currentReportPeriod);
+                const matchesSearch = r.title.toLowerCase().includes(searchTerm) || r.assignee.toLowerCase().includes(searchTerm);
+                const matchesStatus = (statusFilter === "all" || r.status === statusFilter);
+                return matchesPeriod && matchesSearch && matchesStatus;
+            });
+
+            // Sorting
+            if (sortVal === "newest") {
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sortVal === "oldest") {
+                filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+            } else if (sortVal === "defect-high") {
+                filtered.sort((a, b) => b.defectRate - a.defectRate);
+            }
+
+            const tbody = document.getElementById("reports-table-body");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-6 text-slate-400">Không tìm thấy báo cáo phù hợp.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(r => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-xs"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded border">${r.period}</span></td>
+                    <td class="px-4 py-3 text-xs whitespace-nowrap">${r.date}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-800">${r.title}</td>
+                    <td class="px-4 py-3 text-right font-mono text-xs">${r.inspectedQty.toLocaleString()}</td>
+                    <td class="px-4 py-3 text-right font-mono text-xs text-red-600 font-semibold">${r.defectQty}</td>
+                    <td class="px-4 py-3 text-right font-bold text-xs ${r.defectRate > 0.5 ? 'text-red-600' : 'text-emerald-600'}">${r.defectRate}%</td>
+                    <td class="px-4 py-3 text-xs">${r.assignee}</td>
+                    <td class="px-4 py-3 text-center">
+                        <span class="px-2 py-1 text-[11px] rounded-full font-semibold ${r.status === 'Hoàn thành' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">
+                            ${r.status}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-center whitespace-nowrap">
+                        <button onclick="openReportModal('${r.id}')" class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white text-xs rounded transition">
+                            <i class="fa-solid fa-eye"></i> Xem
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openReportModal(reportId) {
+            const report = sampleReports.find(r => r.id === reportId);
+            if (!report) return;
+
+            document.getElementById("modal-title").innerText = `[${report.id}] ${report.title}`;
+            const content = document.getElementById("modal-content");
+            content.innerHTML = `
+                <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <div><strong>Thời gian:</strong> ${report.date} (${report.period})</div>
+                    <div><strong>Người phụ trách:</strong> ${report.assignee}</div>
+                    <div><strong>Trạng thái:</strong> <span class="font-semibold">${report.status}</span></div>
+                    <div><strong>Tỷ lệ lỗi:</strong> <span class="text-red-600 font-bold">${report.defectRate}%</span> (${report.defectQty}/${report.inspectedQty.toLocaleString()} sp)</div>
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Nội dung tóm tắt:</strong>
+                    <p class="text-slate-600 bg-white p-2 rounded border">${report.summary}</p>
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Vấn đề nổi bật phát hiện:</strong>
+                    <p class="text-slate-600 bg-white p-2 rounded border">${report.issues}</p>
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Phân tích nguyên nhân:</strong>
+                    <p class="text-slate-600 bg-white p-2 rounded border">${report.cause}</p>
+                </div>
+                <div>
+                    <strong class="block text-slate-800 mb-1">Hành động khắc phục / Cải tiến:</strong>
+                    <p class="text-emerald-700 font-medium bg-emerald-50 p-2 rounded border border-emerald-200">${report.correctiveAction}</p>
+                </div>
+            `;
+
+            document.getElementById("report-modal").classList.remove("hidden");
+        }
+
+        function closeReportModal() {
+            document.getElementById("report-modal").classList.add("hidden");
+        }
+
+        function downloadReportSimulated() {
+            showToast("Đã tải xuống tập tin báo cáo chi tiết (Mô phỏng demo)!");
+        }
+
+        function renderDocsList() {
+            const search = document.getElementById("doc-search").value.toLowerCase();
+            const cat = document.getElementById("doc-category-filter").value;
+
+            const container = document.getElementById("docs-container");
+            container.innerHTML = "";
+
+            const filtered = sampleDocs.filter(d => {
+                const matchSearch = d.title.toLowerCase().includes(search) || d.description.toLowerCase().includes(search);
+                const matchCat = (cat === "all" || d.category === cat);
+                return matchSearch && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-400">Không tìm thấy tài liệu phù hợp.</div>`;
+                return;
+            }
+
+            filtered.forEach(d => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-sky-400 transition";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs bg-sky-50 text-sky-700 font-semibold px-2.5 py-1 rounded border border-sky-200">${d.category}</span>
+                            <span class="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${d.version}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base mb-2">${d.title}</h3>
+                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">${d.description}</p>
+                    </div>
+                    <div class="border-t pt-3 flex justify-between items-center text-xs text-slate-500">
+                        <span>Cập nhật: ${d.updatedDate}</span>
+                        <div class="space-x-2">
+                            <button onclick="showToast('Xem trước tài liệu: ${d.id}')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded transition">
+                                <i class="fa-solid fa-eye"></i> Xem
+                            </button>
+                            <button onclick="showToast('Tải tài liệu mẫu: ${d.id}')" class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded transition">
+                                <i class="fa-solid fa-download"></i> Tải
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderJobsList() {
+            const container = document.getElementById("jobs-container");
+            container.innerHTML = "";
+
+            sampleJobs.forEach(j => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded border border-emerald-200">${j.department}</span>
+                            <span class="text-xs text-slate-500"><i class="fa-solid fa-clock"></i> Hạn: ${j.deadline}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">${j.title}</h3>
+                        <div class="space-y-2 text-xs text-slate-600 mb-4">
+                            <p><strong>Mô tả:</strong> ${j.description}</p>
+                            <p><strong>Yêu cầu:</strong> ${j.requirements}</p>
+                            <p><strong>Quyền lợi:</strong> ${j.benefits}</p>
+                        </div>
+                    </div>
+                    <div class="border-t pt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-500"><i class="fa-solid fa-location-dot"></i> ${j.location}</span>
+                        <a href="https://zalo.me/0923188479" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-lg transition inline-flex items-center gap-1">
+                            <i class="fa-solid fa-paper-plane"></i> Ứng tuyển ngay
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* ==========================================================================
+           6. CHART VISUALIZATION (CHART.JS)
+           ========================================================================== */
+
+        function initCharts() {
+            // Chart 1: Defect Rate Trend
+            const ctx1 = document.getElementById('defectRateChart').getContext('2d');
+            defectChartInstance = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+                    datasets: [{
+                        label: 'Tỷ lệ lỗi trung bình (%) [Mẫu]',
+                        data: [0.65, 0.42, 0.80, 0.35, 0.24, 0.18, 0.20],
+                        borderColor: '#0284c7',
+                        backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Chart 2: Defect Classification
+            const ctx2 = document.getElementById('defectTypeChart').getContext('2d');
+            defectTypeChartInstance = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Hàn dính', 'Vỡ linh kiện', 'Xước vỏ', 'Sai nhãn', 'Lỗi khác'],
+                    datasets: [{
+                        data: [35, 25, 20, 12, 8],
+                        backgroundColor: ['#0284c7', '#ef4444', '#f59e0b', '#10b981', '#64748b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
